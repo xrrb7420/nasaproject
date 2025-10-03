@@ -1,0 +1,76 @@
+[2025-10-01T21:30:50+02:00] DB connection failed: SQLSTATE[HY000] [1045] Access denied for user 'nasa_user'@'localhost' (using password: NO)
+[2025-10-01T21:31:12+02:00] DB connection failed: SQLSTATE[HY000] [1045] Access denied for user 'nasa_user'@'localhost' (using password: NO)
+[2025-10-01T21:31:13+02:00] DB connection failed: SQLSTATE[HY000] [1045] Access denied for user 'nasa_user'@'localhost' (using password: NO)
+[2025-10-01T21:31:13+02:00] DB connection failed: SQLSTATE[HY000] [1045] Access denied for user 'nasa_user'@'localhost' (using password: NO)
+[2025-10-01T21:31:13+02:00] DB connection failed: SQLSTATE[HY000] [1045] Access denied for user 'nasa_user'@'localhost' (using password: NO)
+[2025-10-01T21:31:13+02:00] DB connection failed: SQLSTATE[HY000] [1045] Access denied for user 'nasa_user'@'localhost' (using password: NO)
+[2025-10-01T21:31:13+02:00] DB connection failed: SQLSTATE[HY000] [1045] Access denied for user 'nasa_user'@'localhost' (using password: NO)
+[2025-10-01T22:18:23+02:00] search error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'research_field' in 'field list'
+[2025-10-01T22:18:46+02:00] search error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'research_field' in 'field list'
+[2025-10-01T22:19:20+02:00] search error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'research_field' in 'field list'
+[2025-10-01T22:35:29+02:00] osdr_proxy error: NASA API error
+[2025-10-01T22:36:02+02:00] osdr_proxy error: NASA API error
+[2025-10-02T12:55:27+02:00] Database logging failed: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'model_used' in 'field list'
+[2025-10-02T12:55:41+02:00] HuggingFace API Error: HTTP 404 - Not Found
+[2025-10-02T12:55:41+02:00] Text Generation Error: API request failed with HTTP code: 404
+[2025-10-02T12:55:41+02:00] Database logging failed: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'model_used' in 'field list'
+[2025-10-02T12:56:03+02:00] HuggingFace API Error: HTTP 404 - Not Found
+[2025-10-02T12:56:03+02:00] Text Generation Error: API request failed with HTTP code: 404
+[2025-10-02T12:56:03+02:00] Database logging failed: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'model_used' in 'field list'
+[2025-10-02T13:01:29+02:00] Text Generation Error: cURL Error: Could not resolve host: api-inference.huggingface.co
+[2025-10-02T13:01:29+02:00] Database logging failed: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'model_used' in 'field list'
+[2025-10-02T13:32:22+02:00] Database logging failed: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'model_used' in 'field list'
+[2025-10-02T13:34:34+02:00] Database logging failed: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'model_used' in 'field list'
+[2025-10-02T13:34:44+02:00] Database logging failed: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'model_used' in 'field list'
+[2025-10-02T13:34:56+02:00] Database logging failed: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'model_used' in 'field list'
+[2025-10-02T13:37:44+02:00] Database logging failed: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'model_used' in 'field list'
+[2025-10-02T13:38:02+02:00] Database logging failed: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'model_used' in 'field list'
+[2025-10-02T13:44:25+02:00] Database logging failed: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'model_used' in 'field list'
+[2025-10-02T13:46:21+02:00] Database logging failed: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'model_used' in 'field list'
+[2025-10-02T19:54:42+02:00] Database logging failed: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'model_used' in 'field list'
+[2025-10-02T19:54:50+02:00] Database logging failed: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'model_used' in 'field list'
+[2025-10-02T19:55:03+02:00] Database logging failed: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'model_used' in 'field list'
+[2025-10-02T19:55:30+02:00] HuggingFace API Error: HTTP 404 - Not Found
+[2025-10-02T19:55:30+02:00] Text Generation Error: API request failed with HTTP code: 404
+[2025-10-02T19:55:30+02:00] Database logging failed: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'model_used' in 'field list'
+[2025-10-02T19:55:44+02:00] HuggingFace API Error: HTTP 404 - Not Found
+[2025-10-02T19:55:44+02:00] Text Generation Error: API request failed with HTTP code: 404
+[2025-10-02T19:55:44+02:00] Database logging failed: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'model_used' in 'field list'
+[2025-10-02T19:56:25+02:00] Summarization Error: cURL Error: Operation timed out after 30004 milliseconds with 0 bytes received
+[2025-10-02T19:56:25+02:00] Database logging failed: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'model_used' in 'field list'
+[2025-10-02T19:56:41+02:00] Database logging failed: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'model_used' in 'field list'
+[2025-10-02T19:57:14+02:00] Database logging failed: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'model_used' in 'field list'
+[2025-10-03T15:06:57+02:00] HuggingFace API Error: HTTP 401 - {"error":"Invalid credentials in Authorization header"}
+[2025-10-03T15:06:57+02:00] QA Error: API request failed with HTTP code: 401
+[2025-10-03T15:20:00+02:00] HuggingFace API Error: HTTP 404 - Not Found
+[2025-10-03T15:20:00+02:00] Text Generation Error: API request failed with HTTP code: 404
+[2025-10-03T16:34:02+02:00] QA Error: cURL Error: Could not resolve host: api-inference.huggingface.co
+[2025-10-03T21:24:04+02:00] Notifications error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'type' in 'field list'
+[2025-10-03T21:24:04+02:00] search error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'organism_type' in 'field list'
+[2025-10-03T21:24:05+02:00] Notifications error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'type' in 'field list'
+[2025-10-03T21:24:05+02:00] search error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'organism_type' in 'field list'
+[2025-10-03T21:24:06+02:00] Notifications error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'type' in 'field list'
+[2025-10-03T21:24:06+02:00] search error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'organism_type' in 'field list'
+[2025-10-03T21:24:06+02:00] Notifications error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'type' in 'field list'
+[2025-10-03T21:24:06+02:00] search error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'organism_type' in 'field list'
+[2025-10-03T21:24:06+02:00] Notifications error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'type' in 'field list'
+[2025-10-03T21:24:06+02:00] search error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'organism_type' in 'field list'
+[2025-10-03T21:24:06+02:00] Notifications error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'type' in 'field list'
+[2025-10-03T21:24:07+02:00] Notifications error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'type' in 'field list'
+[2025-10-03T21:24:07+02:00] search error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'organism_type' in 'field list'
+[2025-10-03T21:24:07+02:00] Notifications error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'type' in 'field list'
+[2025-10-03T21:24:07+02:00] search error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'organism_type' in 'field list'
+[2025-10-03T21:24:07+02:00] Notifications error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'type' in 'field list'
+[2025-10-03T21:24:07+02:00] search error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'organism_type' in 'field list'
+[2025-10-03T21:24:10+02:00] Notifications error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'type' in 'field list'
+[2025-10-03T21:24:10+02:00] search error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'organism_type' in 'field list'
+[2025-10-03T21:24:16+02:00] search error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'organism_type' in 'field list'
+[2025-10-03T21:24:21+02:00] preferences error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'user_level' in 'field list'
+[2025-10-03T21:24:22+02:00] search error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'organism_type' in 'field list'
+[2025-10-03T21:24:44+02:00] search error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'organism_type' in 'field list'
+[2025-10-03T21:24:51+02:00] Notifications error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'type' in 'field list'
+[2025-10-03T21:24:51+02:00] search error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'organism_type' in 'field list'
+[2025-10-03T21:24:58+02:00] Notifications error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'type' in 'field list'
+[2025-10-03T21:24:58+02:00] search error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'organism_type' in 'field list'
+[2025-10-03T21:25:01+02:00] Notifications error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'type' in 'field list'
+[2025-10-03T21:25:01+02:00] search error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'organism_type' in 'field list'

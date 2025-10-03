@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SB_publication_PMC Chatbot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#f6f7fb; --text:#0f172a; --muted:#6b7280; --brand:#0d6efd; --card:#ffffff; --bot:#eef2ff; --user:#e7f6ee; --border:#e5e7eb; }
+    body { margin: 0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial; background: var(--bg); color: var(--text); line-height: 1.55; }
+    .top { position: sticky; top: 0; z-index: 10; display:flex; gap:12px; justify-content:space-between; align-items:center; padding:12px 16px; background: var(--card); border-bottom: 1px solid var(--border); }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:600; color: var(--text); }
+    .brand img { width:28px; height:28px; border-radius:6px; object-fit: cover; }
+    .top button { background: var(--text); color:#fff; border:none; padding:8px 12px; border-radius:8px; cursor:pointer; transition: filter .2s ease; }
+    .top button:hover { filter: brightness(0.95); }
+    .wrap { max-width:900px; margin:0 auto; padding:16px; }
+    #chat { display:flex; flex-direction:column; gap:10px; padding: 8px; }
+    .bubble { padding:12px 14px; border-radius:16px; margin:4px 0; max-width:78%; box-shadow: 0 1px 2px rgba(0,0,0,.04); animation: fadeIn .25s ease; }
+    .bubble.user { background: var(--user); margin-left:auto; border-bottom-right-radius: 6px; }
+    .bubble.bot { background: var(--bot); margin-right:auto; border-bottom-left-radius: 6px; font-size: 1.06rem; }
+    .hint { color: var(--muted); }
+    .row { display:flex; gap:10px; padding: 10px 8px 18px; position: sticky; bottom: 0; background: linear-gradient(to top, var(--bg), rgba(246,247,251,.6)); backdrop-filter: blur(2px); }
+    .row input { flex:1; padding:12px 14px; border:1px solid var(--border); border-radius:12px; background:#fff; outline:none; transition: box-shadow .2s ease, border-color .2s ease; }
+    .row input:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(13,110,253,.12); }
+    .row button { padding:12px 16px; border:none; background: var(--brand); color:#fff; border-radius:12px; cursor:pointer; transition: transform .05s ease, filter .2s ease; }
+    .row button:active { transform: translateY(1px); }
+    a { color: var(--brand); text-decoration: none; }
+    ul { margin: 8px 0 0 18px; padding: 0; }
+    p { margin: 0 0 8px 0; }
+    @keyframes fadeIn { from { opacity:0; transform: translateY(4px); } to { opacity:1; transform: translateY(0); } }
+    /* Dark mode */
+    .dark { --bg:#0b1220; --text:#e5e7eb; --muted:#9aa3b2; --card:#0f172a; --bot:#0f203a; --user:#0f2a1b; --border:#1f2937; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div class="brand">
+      <img src="logo.jpg" alt="logo" onerror="this.style.display='none'"/>
+      <span>SB_publication_PMC Assistant</span>
+    </div>
+    <div>
+      <button id="toggle">Dark / Light</button>
+    </div>
+  </div>
+  <div class="wrap">
+    <div id="chat">
+      <div class="bubble bot hint">👋 Hello! I’m your SB_publication_PMC Assistant.<br/>I answer questions based only on this dataset.<br/>Try asking: “What are the effects of microgravity on plants?”</div>
+    </div>
+    <div class="row">
+      <input id="q" placeholder="Ask a question..." />
+      <button id="send">Send</button>
+    </div>
+  </div>
+  <script>
+    const chat = document.getElementById('chat');
+    const q = document.getElementById('q');
+    const send = document.getElementById('send');
+    const toggle = document.getElementById('toggle');
+    toggle.addEventListener('click', ()=> document.body.classList.toggle('dark'));
+
+    function markdownToHtml(md) {
+      if (!md) return '';
+      // Basic escape to avoid raw HTML injection
+      const esc = (s) => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      md = esc(md);
+      // Bold **text**
+      md = md.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+      // Links [text](url)
+      md = md.replace(/\[(.+?)\]\((https?:[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1<\/a>');
+      // Convert simple list items starting with - or * into <ul><li>
+      const lines = md.split(/\r?\n/);
+      let html = '';
+      let inList = false;
+      for (const line of lines) {
+        const m = line.match(/^\s*[-\*]\s+(.*)$/);
+        if (m) {
+          if (!inList) { html += '<ul>'; inList = true; }
+          html += '<li>' + m[1] + '</li>';
+        } else {
+          if (inList) { html += '</ul>'; inList = false; }
+          if (line.trim().length) {
+            html += '<p>' + line + '</p>';
+          } else {
+            html += '<br />';
+          }
+        }
+      }
+      if (inList) html += '</ul>';
+      return html;
+    }
+
+    function addBubble(txt, who='bot', html=null) {
+      const div = document.createElement('div');
+      div.className = 'bubble ' + who;
+      if (html) {
+        div.innerHTML = html;
+      } else {
+        div.innerText = txt;
+      }
+      chat.appendChild(div);
+      window.scrollTo(0, document.body.scrollHeight);
+    }
+
+    async function ask() {
+      const text = q.value.trim();
+      if(!text) return;
+      addBubble(text, 'user');
+      q.value='';
+      try {
+        const res = await fetch('/ask', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({question:text}) });
+        const data = await res.json();
+        if (data.answer_html) {
+          addBubble(data.answer, 'bot', data.answer_html);
+        } else if (data.answer_markdown) {
+          const html = markdownToHtml(data.answer_markdown);
+          addBubble(data.answer, 'bot', html);
+        } else {
+          addBubble(data.answer || '...', 'bot');
+        }
+      } catch (e) {
+        addBubble('Network error', 'bot');
+      }
+    }
+    send.addEventListener('click', ask);
+    q.addEventListener('keydown', e=>{ if(e.key==='Enter') ask(); });
+  </script>
+</body>
+</html>
+
+

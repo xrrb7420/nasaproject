@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Reusable utilities */
+.btn {@apply inline-flex items-center justify-center gap-2 px-3 py-2 rounded-md text-sm font-medium transition-colors shadow-sm;}
+.btn-primary {@apply bg-primary text-white hover:bg-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-400;}
+.btn-secondary {@apply border border-neutral-300 text-neutral-900 bg-surface hover:bg-neutral-100;}
+.btn-ghost {@apply text-neutral-700 hover:bg-neutral-100;}
+
+.input {@apply w-full h-10 px-3 rounded-md border border-neutral-300 bg-white text-neutral-900 placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-primary-400;}
+.chip {@apply inline-flex items-center gap-2 px-2 py-1 rounded-full border border-neutral-300 text-xs text-neutral-700 bg-white hover:bg-neutral-100;}
+.chip-selected {@apply bg-primary text-white border-primary;}
+.card {@apply bg-surface rounded-md border border-neutral-200 shadow-sm;}
+.card-hover {@apply transition-shadow hover:shadow-md;}
+.badge {@apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-neutral-100 text-neutral-700;}
+.skeleton {@apply animate-pulse bg-neutral-200;}
+
+/* Page scaffolding */
+body { @apply bg-background text-neutral-900 font-sans; }
+main { @apply max-w-7xl mx-auto px-4; }
+header.site { @apply w-full bg-surface sticky top-0 z-40 shadow-sm; }
+
+
+

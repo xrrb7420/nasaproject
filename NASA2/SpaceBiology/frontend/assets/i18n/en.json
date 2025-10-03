@@ -1,0 +1,25 @@
+{
+  "app.title": "Space Biology Knowledge Engine",
+  "nav.search": "Search",
+  "nav.bookmarks": "Bookmarks",
+  "tab.local": "Local Publications",
+  "tab.osdr": "NASA OSDR Data",
+  "actions.search": "Search",
+  "actions.login": "Login",
+  "actions.logout": "Logout",
+  "actions.export": "Export CSV",
+  "chat.title": "Assistant",
+  "labels.author": "Author",
+  "labels.keyword": "Keyword",
+  "labels.year_start": "Year start",
+  "labels.year_end": "Year end"
+}
+
+
+
+
+
+
+
+
+

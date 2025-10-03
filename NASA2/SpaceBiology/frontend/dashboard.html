@@ -1,0 +1,389 @@
+<!-- dashboard.html — Main UI for Space Biology Knowledge Engine -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Space Biology | Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/style.css?v=sb-ui-3" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container-fluid">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <img src="./assets/img/logo.png" alt="Logo" width="32" height="32" class="me-2" />
+        Space Biology
+      </a>
+      <div class="d-flex align-items-center gap-2">
+        <select id="langSelect" class="form-select form-select-sm bg-light" style="width:auto">
+          <option value="ar">العربية (AR)</option>
+          <option value="en" selected>English (EN)</option>
+        </select>
+        <select id="levelSelect" class="form-select form-select-sm bg-light" style="width:auto">
+          <option value="student" selected>Student</option>
+          <option value="researcher">Researcher</option>
+          <option value="general">General User</option>
+        </select>
+        <button id="toggleTheme" class="btn btn-outline-light btn-sm">🌙</button>
+        <button id="logoutBtn" class="btn btn-light btn-sm">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container-fluid py-3">
+    <div class="row g-3">
+      <div class="col-lg-3">
+        <div class="card shadow-sm">
+          <div class="card-header">Search</div>
+          <div class="card-body">
+            <form id="searchForm" class="vstack gap-2">
+              <input class="form-control" type="text" name="q" placeholder="Search text" />
+              <input class="form-control" type="text" name="author" placeholder="Author" />
+              <input class="form-control" type="text" name="keyword" placeholder="Keyword" />
+              <div class="d-flex gap-2">
+                <input class="form-control" type="number" name="year_start" placeholder="Year start" />
+                <input class="form-control" type="number" name="year_end" placeholder="Year end" />
+              </div>
+              <div class="d-flex gap-2">
+                <select class="form-select" name="per_page">
+                  <option value="10" selected>10</option>
+                  <option value="20">20</option>
+                  <option value="50">50</option>
+                </select>
+                <button class="btn btn-primary flex-grow-1" type="submit">Search</button>
+              </div>
+              <a id="exportLink" class="btn btn-outline-secondary btn-sm" href="#" target="_blank">Export CSV</a>
+            </form>
+          </div>
+        </div>
+        <div class="card mt-3 shadow-sm">
+          <div class="card-header">Bookmarks</div>
+          <div class="card-body" id="bookmarkList">
+            <div class="text-muted">No bookmarks yet.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <ul class="nav nav-tabs mb-2" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="tab-local" data-bs-toggle="tab" data-bs-target="#pane-local" type="button" role="tab">Local Publications</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-osdr" data-bs-toggle="tab" data-bs-target="#pane-osdr" type="button" role="tab">NASA OSDR Data</button>
+          </li>
+        </ul>
+        <div class="tab-content">
+          <div class="tab-pane fade show active" id="pane-local" role="tabpanel">
+            <div class="card shadow-sm">
+          <div class="card-header d-flex justify-content-between align-items-center">
+            <span>Results</span>
+            <span id="totalCount" class="badge text-bg-secondary">0</span>
+          </div>
+          <div class="list-group list-group-flush" id="results"></div>
+          <div class="card-footer d-flex justify-content-between">
+            <button id="prevPage" class="btn btn-outline-secondary btn-sm">Previous</button>
+            <div>Page <span id="pageNum">1</span></div>
+            <button id="nextPage" class="btn btn-outline-secondary btn-sm">Next</button>
+          </div>
+            </div>
+          </div>
+          <div class="tab-pane fade" id="pane-osdr" role="tabpanel">
+            <div class="card shadow-sm nasa-card">
+              <div class="card-header d-flex align-items-center gap-2">
+                <input id="osdrQuery" class="form-control" type="text" placeholder="Search OSDR (e.g., stem cells, radiation)" />
+                <button id="osdrSearchBtn" class="btn btn-primary">Search</button>
+              </div>
+              <div class="list-group list-group-flush" id="osdrResults"></div>
+              <div class="card-footer d-flex justify-content-between">
+                <button id="osdrPrev" class="btn btn-outline-secondary btn-sm">Previous</button>
+                <div>Page <span id="osdrPageNum">1</span></div>
+                <button id="osdrNext" class="btn btn-outline-secondary btn-sm">Next</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-3">
+        <div class="card shadow-sm mb-3">
+          <div class="card-header">Knowledge Graph</div>
+          <div class="card-body">
+            <canvas id="graphCanvas" height="200"></canvas>
+          </div>
+        </div>
+        <div class="card shadow-sm">
+          <div class="card-header">Analytics</div>
+          <div class="card-body">
+            <canvas id="yearChart" height="150"></canvas>
+            <canvas id="keywordChart" height="150" class="mt-3"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Details Modal -->
+  <div class="modal fade" id="detailsModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="detailTitle">Publication</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div id="detailMeta" class="text-muted small mb-2"></div>
+          <div class="mb-3">
+            <h6>Abstract</h6>
+            <div id="detailAbstract"></div>
+          </div>
+          <div class="mb-3">
+            <h6>Results</h6>
+            <div id="detailResults"></div>
+          </div>
+          <div class="mb-3">
+            <h6>Conclusion</h6>
+            <div id="detailConclusion"></div>
+          </div>
+          <div class="mb-3">
+            <h6>Related</h6>
+            <ul id="relatedList" class="list-unstyled mb-0"></ul>
+          </div>
+          <div class="mb-3">
+            <button id="summaryShort" class="btn btn-outline-primary btn-sm">Local Summary</button>
+            <button id="summaryDetailed" class="btn btn-outline-secondary btn-sm">Detailed Summary</button>
+            <div id="summaryOutput" class="mt-2"></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="./assets/js/app.js"></script>
+  <script src="./assets/js/graph.js"></script>
+  <!-- Enhanced AI Chat Widget -->
+  <div id="chatFab" class="chat-fab" title="AI Assistant">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
+      <path d="M8 0a8 8 0 1 0 4.906 14.32L16 16l-1.68-3.094A8 8 0 0 0 8 0m3 6H5a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2m-2 3H5a1 1 0 1 0 0 2h4a1 1 0 1 0 0-2M5 4h6a1 1 0 0 0 0-2H5a1 1 0 0 0 0 2"/>
+    </svg>
+  </div>
+  <div id="chatBox" class="chat-box">
+    <div class="chat-header">
+      <div class="d-flex justify-content-between align-items-center">
+        <span>🔬 SB_publication_PMC AI</span>
+        <div class="d-flex gap-1">
+          <button id="chatSettings" class="btn btn-sm btn-outline-light" title="Settings">⚙️</button>
+          <button id="chatMinimize" class="btn btn-sm btn-outline-light" title="Minimize">−</button>
+        </div>
+      </div>
+    </div>
+    <div id="chatSettings" class="chat-settings" style="display: none;">
+      <div class="p-2 border-bottom">
+        <label class="form-label small">AI Model:</label>
+        <select id="modelSelect" class="form-select form-select-sm">
+          <option value="auto">Auto (Smart Selection)</option>
+          <option value="qa">Q&A Model</option>
+          <option value="summarization">Summarization</option>
+          <option value="generation">Text Generation</option>
+        </select>
+      </div>
+      <div class="p-2">
+        <label class="form-label small">Response Length:</label>
+        <select id="lengthSelect" class="form-select form-select-sm">
+          <option value="100">Short (100 tokens)</option>
+          <option value="150" selected>Medium (150 tokens)</option>
+          <option value="200">Long (200 tokens)</option>
+        </select>
+      </div>
+    </div>
+    <div id="chatMessages" class="chat-messages">
+      <div class="chat-row">
+        <div class="chat-avatar bot">🤖</div>
+        <div class="chat-bubble bot">
+          Hello, How can I help you?
+        </div>
+      </div>
+    </div>
+    <div class="chat-input">
+      <div class="d-flex align-items-center gap-2">
+        <div class="input-bar flex-grow-1">
+          <input id="chatInput" type="text" placeholder="Type your message..." />
+        </div>
+        <button id="chatSend" class="circle-btn" disabled title="Send">
+          ➤
+        </button>
+        <button id="chatMic" type="button" class="circle-btn secondary" title="Voice">
+          🎤
+        </button>
+      </div>
+      <div class="chat-suggestions mt-1" id="chatSuggestions">
+        <button class="btn btn-outline-secondary btn-sm suggestion-btn">What are the effects of microgravity on plants?</button>
+        <button class="btn btn-outline-secondary btn-sm suggestion-btn">How does spaceflight affect bone density?</button>
+        <button class="btn btn-outline-secondary btn-sm suggestion-btn">/help</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function(){
+      const fab = document.getElementById('chatFab');
+      const box = document.getElementById('chatBox');
+      const msgs = document.getElementById('chatMessages');
+      const input = document.getElementById('chatInput');
+      const send = document.getElementById('chatSend');
+      const settingsBtn = document.querySelector('#chatSettings');
+      const settingsPanel = document.querySelector('.chat-settings');
+      const minimizeBtn = document.getElementById('chatMinimize');
+      const modelSelect = document.getElementById('modelSelect');
+      const lengthSelect = document.getElementById('lengthSelect');
+      const suggestions = document.getElementById('chatSuggestions');
+      const api = '../api/chatbot.php';
+      
+      let isLoading = false;
+
+      // Enhanced bubble creation with formatting
+      function pushBubble(text, who){
+        const row = document.createElement('div');
+        row.className = 'chat-row ' + (who === 'user' ? 'user' : '');
+        const avatar = document.createElement('div');
+        avatar.className = 'chat-avatar ' + (who === 'user' ? 'user' : 'bot');
+        avatar.textContent = who === 'user' ? '👤' : '🤖';
+        const bubble = document.createElement('div');
+        bubble.className = 'chat-bubble ' + who;
+        bubble.innerHTML = text.replace(/\n/g, '<br>');
+        if (who !== 'user') row.appendChild(avatar);
+        row.appendChild(bubble);
+        if (who === 'user') row.appendChild(avatar);
+        msgs.appendChild(row);
+        msgs.scrollTop = msgs.scrollHeight;
+      }
+      
+      // Toggle chat box
+      function toggle(){ 
+        box.classList.toggle('open'); 
+        if (box.classList.contains('open')) {
+          input.focus();
+        }
+      }
+      
+      // Toggle settings panel
+      function toggleSettings() {
+        const isVisible = settingsPanel.style.display !== 'none';
+        settingsPanel.style.display = isVisible ? 'none' : 'block';
+      }
+      
+      // Typing indicator bubble
+      function showTyping(){
+        const row = document.createElement('div');
+        row.className = 'chat-row';
+        row.id = 'typingRow';
+        const avatar = document.createElement('div');
+        avatar.className = 'chat-avatar bot';
+        avatar.textContent = '🤖';
+        const bubble = document.createElement('div');
+        bubble.className = 'chat-bubble bot';
+        bubble.innerHTML = '<span class="typing"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span>';
+        row.appendChild(avatar); row.appendChild(bubble);
+        msgs.appendChild(row); msgs.scrollTop = msgs.scrollHeight;
+      }
+      function hideTyping(){
+        const row = document.getElementById('typingRow');
+        if(row) row.remove();
+      }
+
+      // Send message function
+      async function sendMessage() {
+        const text = input.value.trim();
+        if(!text || isLoading) return;
+        
+        input.value = '';
+        isLoading = true;
+        updateSendButton();
+        
+        pushBubble(text, 'user');
+        
+        // Hide suggestions after first message
+        if (suggestions.style.display !== 'none') {
+          suggestions.style.display = 'none';
+        }
+        
+        showTyping();
+        try {
+          const payload = {
+            message: text,
+            model: modelSelect.value,
+            max_tokens: parseInt(lengthSelect.value)
+          };
+          
+          const res = await fetch(api, {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify(payload)
+          });
+          
+          if (!res.ok) throw new Error('Network error');
+          
+          const data = await res.json();
+          if (data.error) {
+            throw new Error(data.error);
+          }
+          hideTyping();
+          pushBubble(data.reply || 'No response received.', 'bot');
+          
+        } catch(e) {
+          console.error('Chat error:', e);
+          hideTyping();
+          pushBubble('🚫 Sorry, I\'m having trouble connecting right now. Please try again in a moment.', 'bot');
+        } finally {
+          isLoading = false;
+          updateSendButton();
+          input.focus();
+        }
+      }
+      
+      // Update send button state
+      function updateSendButton() {
+        if (isLoading) {
+          send.disabled = true;
+        } else {
+          send.disabled = input.value.trim() === '';
+        }
+      }
+      
+      // Event listeners
+      fab.addEventListener('click', toggle);
+      settingsBtn.addEventListener('click', toggleSettings);
+      minimizeBtn.addEventListener('click', toggle);
+      send.addEventListener('click', sendMessage);
+      
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          sendMessage();
+        }
+      });
+      
+      input.addEventListener('input', updateSendButton);
+      
+      // Suggestion buttons
+      suggestions.addEventListener('click', (e) => {
+        if (e.target.classList.contains('suggestion-btn')) {
+          input.value = e.target.textContent;
+          updateSendButton();
+          input.focus();
+        }
+      });
+      
+      // Initialize
+      updateSendButton();
+      
+    })();
+  </script>
+</body>
+</html>
+

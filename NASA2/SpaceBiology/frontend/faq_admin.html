@@ -1,0 +1,64 @@
+<!-- faq_admin.html — Minimal admin UI to manage FAQs (Bearer ADMIN_TOKEN required) -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FAQ Admin</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body class="p-3">
+  <div class="container">
+    <h1 class="h4 mb-3">FAQ Admin</h1>
+    <div class="mb-3">
+      <label class="form-label">Admin Token</label>
+      <input id="token" class="form-control" type="password" placeholder="Paste ADMIN_TOKEN" aria-label="Admin token" />
+    </div>
+    <div class="row g-3">
+      <div class="col-md-6">
+        <div class="card">
+          <div class="card-header">Create / Update</div>
+          <div class="card-body vstack gap-2">
+            <input id="id" class="form-control" type="number" placeholder="ID (for update)" />
+            <input id="qe" class="form-control" placeholder="Question (EN)" />
+            <textarea id="ae" class="form-control" placeholder="Answer (EN)"></textarea>
+            <input id="qa" class="form-control" placeholder="السؤال (AR)" />
+            <textarea id="aa" class="form-control" placeholder="الإجابة (AR)"></textarea>
+            <div class="d-flex gap-2">
+              <button id="create" class="btn btn-primary">Create</button>
+              <button id="update" class="btn btn-secondary">Update</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card">
+          <div class="card-header">List</div>
+          <div id="list" class="list-group list-group-flush"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const api = '../api/faqs.php';
+    function headers(){ const t=document.getElementById('token').value.trim(); return t?{Authorization:'Bearer '+t}:{}};
+    async function load(){ const r=await fetch(api); const j=await r.json(); const l=document.getElementById('list'); l.innerHTML=''; (j.items||[]).forEach(i=>{ const a=document.createElement('div'); a.className='list-group-item'; a.innerHTML=`<div class="fw-semibold">${i.question_en}</div><div class="text-muted small">${i.answer_en}</div>`; l.appendChild(a);}); }
+    async function create(){ const b={question_en:qe.value,answer_en:ae.value,question_ar:qa.value,answer_ar:aa.value}; const r=await fetch(api,{method:'POST',headers:{'Content-Type':'application/json',...headers()},body:JSON.stringify(b)}); if(!r.ok) alert('Create failed'); else load(); }
+    async function update(){ const id=parseInt(document.getElementById('id').value||'0',10); if(!id) return alert('ID required'); const b={id,question_en:qe.value,answer_en:ae.value,question_ar:qa.value,answer_ar:aa.value}; const r=await fetch(api,{method:'PUT',headers:{'Content-Type':'application/json',...headers()},body:JSON.stringify(b)}); if(!r.ok) alert('Update failed'); else load(); }
+    createBtn=document.getElementById('create'); updateBtn=document.getElementById('update');
+    const qe=document.getElementById('qe'), ae=document.getElementById('ae'), qa=document.getElementById('qa'), aa=document.getElementById('aa');
+    document.getElementById('create').addEventListener('click', create);
+    document.getElementById('update').addEventListener('click', update);
+    load();
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
